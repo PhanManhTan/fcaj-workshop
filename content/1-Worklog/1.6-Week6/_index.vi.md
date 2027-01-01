@@ -1,58 +1,31 @@
 ---
 title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Phân phối nội dung từ S3 qua CloudFront và giới hạn quyền đọc tại nguồn.
+* Xác định khi nào cần làm mới bộ nhớ đệm sau khi thay đổi tệp.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Chuẩn bị tệp HTML, CSS và đường dẫn tài nguyên trên S3. | 02/11/2026 | 02/11/2026 | <https://000057.awsfcaj.com/> |
+| 3 | - Tạo CloudFront distribution. <br> - Chọn S3 origin và trang mặc định. | 03/11/2026 | 03/11/2026 | <https://000094.awsfcaj.com/><br>[Sơ đồ AWS](https://aws.amazon.com/blogs/networking-and-content-delivery/host-single-page-applications-spa-with-tiered-ttls-on-cloudfront-and-s3/) |
+| 4 | - Cấp quyền đọc S3 cho CloudFront bằng Origin Access Control và bucket policy. | 04/11/2026 | 04/11/2026 | <https://000094.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html> |
+| 5 | - Kiểm tra ACL và cài đặt S3 Block Public Access. | 05/11/2026 | 05/11/2026 | <https://000069.awsfcaj.com/> |
+| 6 | - Đối chiếu S3 Versioning với thời gian lưu đệm và invalidation trên CloudFront. | 06/11/2026 | 06/11/2026 | <https://000094.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html> |
 
 ### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+* Em biết cách giới hạn quyền đọc S3 cho CloudFront và làm mới từng tệp khi nội dung thay đổi.
+* **CloudFront cache** – Khi có bản lưu còn hiệu lực, CloudFront trả nội dung từ điểm biên gần người dùng. Nếu chưa có bản lưu, CloudFront lấy nội dung từ nguồn.
+* **Origin Access Control (OAC)** – CloudFront có thể ký yêu cầu gửi đến S3. Bucket policy cấp quyền cho distribution đọc đối tượng trong bucket riêng tư. S3 website endpoint không hỗ trợ OAC.
+* **Versioning và invalidation** – S3 Versioning giữ các phiên bản tệp để phục hồi. CloudFront invalidation loại bản lưu theo đường dẫn khỏi bộ nhớ đệm trước khi hết hạn.
+* **Ví dụ – Cập nhật logo** <br> Khi thay logo trên S3 nhưng giữ nguyên tên tệp, có thể yêu cầu CloudFront xóa bản lưu của riêng logo đó. Lần truy cập tiếp theo sẽ lấy ảnh mới từ nguồn.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+![Trình duyệt và điểm biên CloudFront lưu vào bộ nhớ đệm các tệp lấy từ S3.](../../../images/1-Worklog/cloudfront-s3.png)

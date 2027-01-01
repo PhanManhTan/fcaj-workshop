@@ -1,57 +1,31 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 7 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Choose DynamoDB keys based on the queries an application needs.
+* Connect API Gateway to Lambda to read and write DynamoDB items.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Explore the DynamoDB data model, including tables, items and attributes. | 11/09/2026 | 11/09/2026 | <https://000060.awsfcaj.com/> |
+| 3 | - Compare partition keys, sort keys and composite primary keys. | 11/10/2026 | 11/10/2026 | <https://000060.awsfcaj.com/> |
+| 4 | - Retrieve one item with GetItem. <br> - Fetch related items with Query. | 11/11/2026 | 11/11/2026 | <https://000060.awsfcaj.com/><br><https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html> |
+| 5 | - Use Lambda to read, add and delete items in DynamoDB. | 11/12/2026 | 11/12/2026 | <https://000133.awsfcaj.com/> |
+| 6 | - Create a REST API in API Gateway and integrate HTTP methods with Lambda. | 11/13/2026 | 11/13/2026 | <https://000135.awsfcaj.com/><br><https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html> |
 
 ### Week 7 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* I can choose keys for retrieving one item or querying related items through an API.
+* **Primary key** – A table uses either a partition key alone or a partition key paired with a sort key. With a composite key, each pair uniquely identifies an item.
+* **Data retrieval** – GetItem retrieves one item by its full primary key. Query requires a partition key value and can narrow results using a sort key condition.
+* **API Gateway and Lambda** – API Gateway routes a request to Lambda. The function processes the data and calls DynamoDB using its execution role.
+* **Example – Document list** <br> With the folder name as the partition key and the filename as the sort key, the application uses Query to list files in a folder. With both names, it uses GetItem to fetch a single file record.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+![Clients call API Gateway, which invokes Lambda to read or write DynamoDB items.](../../images/1-Worklog/api-lambda-dynamodb.png)

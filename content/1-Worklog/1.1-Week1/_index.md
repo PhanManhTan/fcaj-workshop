@@ -1,57 +1,33 @@
 ---
 title: "Week 1 Worklog"
-date: 2024-01-01
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 1 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Explore the FCAJ curriculum and the main AWS service categories.
+* Set up an AWS account, monitor spending and manage access with IAM.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 7 | - Attend the FCAJ Buildrathon 2026 kickoff with CMC Global. | 09/26/2026 | 09/26/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 2 | - Review the FCAJ learning plan and program requirements. | 09/28/2026 | 09/28/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - Explore AWS service categories <br> &emsp; + Compute and storage <br> &emsp; + Networking and databases | 09/29/2026 | 09/29/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 4 | - Set up an AWS account. <br> - Explore the AWS Management Console and select a Region. | 09/30/2026 | 09/30/2026 | <https://000001.awsfcaj.com/> |
+| 5 | - Create a monthly budget in AWS Budgets. <br> - Set an email alert threshold. | 10/01/2026 | 10/01/2026 | <https://000007.awsfcaj.com/> |
+| 6 | - Explore AWS Identity and Access Management (IAM). <br> - Compare users, groups, roles and policies. | 10/02/2026 | 10/02/2026 | <https://000002.awsfcaj.com/><br><https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
 
 ### Week 1 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* I learned to set spending alerts and choose between an IAM group and a role when granting access.
+* **AWS Budgets** – Alerts can track actual or forecast spending against a threshold. An email alert alone does not stop running resources.
+* **IAM users and groups** – A user represents an identity in an AWS account. Policies attached to the group apply to all its members.
+* **IAM role** – A role is an identity with its own permissions. A user or service that assumes it receives temporary credentials for the session.
+* **IAM policy** – A policy specifies actions, resources and conditions. An explicit deny overrides an allow for the same request.
+* **Example – Group-based access** <br> Testers need to see which EC2 instances are running. A group policy can grant them permission to list instances while reserving the ability to stop them for operations staff.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+![An IAM user inherits group policies and can also have policies attached directly.](../../images/1-Worklog/iam-group-policy.png)

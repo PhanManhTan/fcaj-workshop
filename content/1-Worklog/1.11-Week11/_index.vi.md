@@ -1,59 +1,31 @@
 ---
 title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+date: 2026-12-07
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Mô tả tài nguyên và quan hệ phụ thuộc trong CloudFormation template.
+* Theo dõi quá trình cập nhật stack và phát hiện thay đổi ngoài template.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu cách CloudFormation quản lý hạ tầng bằng template và stack. | 07/12/2026 | 07/12/2026 | <https://000037.awsfcaj.com/><br><https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.html> |
+| 3 | - Đọc các phần Parameters, Resources và Outputs trong template. | 08/12/2026 | 08/12/2026 | <https://000037.awsfcaj.com/> |
+| 4 | - Xác định thứ tự khởi tạo tài nguyên từ các quan hệ phụ thuộc. | 09/12/2026 | 09/12/2026 | <https://000037.awsfcaj.com/><br>[Sơ đồ AWS](https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/aws-cloudformation.html) |
+| 5 | - Đọc stack events để tìm lỗi và theo dõi quá trình rollback. | 10/12/2026 | 10/12/2026 | <https://000037.awsfcaj.com/> |
+| 6 | - Dùng drift detection để so sánh cấu hình thực tế với template. | 11/12/2026 | 11/12/2026 | <https://000037.awsfcaj.com/><br><https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html> |
 
 ### Kết quả đạt được tuần 11:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Em biết cách tìm nguyên nhân cập nhật stack thất bại và phát hiện cấu hình bị thay đổi thủ công.
+* **Template và stack** – Template khai báo cấu hình mong muốn. CloudFormation xác định thứ tự tạo các tài nguyên phụ thuộc nhau và quản lý chúng trong cùng một stack.
+* **Rollback** – Khi cập nhật thất bại, CloudFormation có thể đưa stack về trạng thái ổn định trước đó. Nhật ký sự kiện của stack giúp xác định tài nguyên gây lỗi.
+* **Drift detection** – CloudFormation so sánh cấu hình thực tế với các thuộc tính được hỗ trợ và khai báo rõ trong template. Kết quả cho biết tài nguyên nào đã thay đổi.
+* **Ví dụ – Thay đổi ngoài CloudFormation** <br> Template đặt thời gian ẩn thông điệp SQS là 30 giây. Sau khi giá trị này được đổi trực tiếp trên SQS thành 50 giây, kết quả kiểm tra ghi nhận hàng đợi ở trạng thái MODIFIED và stack ở trạng thái DRIFTED.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+![Một template CloudFormation mô tả stack gồm bộ cân bằng tải, máy chủ web, máy chủ ứng dụng và cơ sở dữ liệu.](../../../images/1-Worklog/cloudformation.png)

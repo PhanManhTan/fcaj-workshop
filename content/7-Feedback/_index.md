@@ -1,47 +1,61 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-12-31
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
-
 ### Overall Evaluation
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+**1. Working Environment**
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+Over 14 weeks at FCAJ, I could set my own lab schedule. Having a topic for each week helped me track my progress and spend more time on difficult tasks.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+**2. Support from Mentor / Team Admin**
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+The step-by-step guides helped me work through labs independently and retrace my steps when something went wrong. I would welcome a chance to meet with a mentor as soon as the team has a working demo.
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+**3. Relevance of Work to Academic Major**
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+The VPC and S3 labs closely matched my computer networking and data communications coursework. When an EC2 instance could not read an S3 object, I had to check both the network path and the permissions granted to its IAM role.
 
----
+**4. Learning & Skill Development Opportunities**
+
+I moved from configuring AWS resources manually to reviewing Terraform for the [MAGI project](../2-proposal/). Writing the workshop also taught me how to explain a check so that someone else could repeat it.
+
+**5. Company Culture & Team Spirit**
+
+I completed most labs independently. On the team project, agreeing on the expected outcome made reviews easier, especially when we changed the Region and checked the S3 configuration again.
+
+**6. Internship Policies / Benefits**
+
+I appreciated the flexible schedule and the opportunity to attend [AWS community events](../4-eventparticipated/). I could keep up with the labs while learning how companies use AI agents.
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
 
----
+- What did you find **most satisfying** during your internship?
+
+  My favorite lab was [accessing S3 from a private subnet](../1-worklog/1.10-week10/). It taught me how to distinguish a network connectivity issue from a permissions error.
+
+- What do you think the company **should improve** for future interns?
+
+  Each lab should list the resources that can incur charges and explain how to confirm that cleanup is complete.
+
+- If recommending to a friend, would you **suggest they intern here**? Why or why not?
+
+  Yes. I would recommend FCAJ to friends who want to learn AWS by starting with small labs and applying those skills to a project.
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+
+- Do you have any suggestions to improve the internship experience?
+
+  I suggest a team troubleshooting session. Each team could investigate why an EC2 instance cannot access S3 and present the steps they used to find the cause.
+
+- Would you like to continue this program in the future?
+
+  Yes. I would like to join more group labs and show a mentor our first working feature to get early feedback.
+
+- Any other comments?
+
+  I appreciate the support from the mentors, the admin team and the FCAJ community. The program gave me a chance to learn AWS and share what I learned through a blog post and a workshop.

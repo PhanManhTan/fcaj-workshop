@@ -1,58 +1,29 @@
 ---
 title: "Worklog Tuần 12"
-date: 2024-01-01
-weight: 2
+date: 2026-12-14
+weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
 ### Mục tiêu tuần 12:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Xây dựng kế hoạch sao lưu và kiểm tra khả năng phục hồi dữ liệu.
+* Đối chiếu RPO và RTO với yêu cầu của ứng dụng khi ôn tập kiến trúc AWS.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Lập kế hoạch sao lưu với AWS Backup. <br> - Chọn lịch chạy và thời gian lưu giữ. | 14/12/2026 | 14/12/2026 | <https://000013.awsfcaj.com/> |
+| 3 | - Chọn điểm khôi phục và kiểm tra dữ liệu sau khi phục hồi. | 15/12/2026 | 15/12/2026 | <https://000013.awsfcaj.com/> |
+| 4 | - Phân biệt mức mất dữ liệu cho phép (RPO) và thời gian phục hồi (RTO). | 16/12/2026 | 16/12/2026 | <https://000013.awsfcaj.com/><br><https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html> |
+| 5 | - So sánh chuyển đổi dự phòng RDS Multi-AZ với khôi phục từ snapshot. | 17/12/2026 | 17/12/2026 | <https://000005.awsfcaj.com/> |
+| 6 | - Ôn tập AWS Well-Architected <br> &emsp; + Bảo mật và độ tin cậy <br> &emsp; + Hiệu năng và chi phí | 18/12/2026 | 18/12/2026 | <https://cloudjourney.awsfcaj.com/><br><https://aws.amazon.com/architecture/well-architected/> |
 
 ### Kết quả đạt được tuần 12:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* Em biết cách xác định điểm khôi phục và thời hạn đưa dịch vụ hoạt động trở lại sau sự cố.
+* **RPO (Recovery Point Objective)** – Mức mất dữ liệu tối đa có thể chấp nhận, tính theo thời gian. RPO giúp xác định tần suất sao lưu hoặc sao chép dữ liệu.
+* **RTO (Recovery Time Objective)** – Thời gian tối đa cho phép từ lúc dịch vụ bị gián đoạn đến lúc hoạt động trở lại.
+* **Kiểm thử phục hồi** – Khôi phục thử từ bản sao lưu, kiểm tra dữ liệu và đo thời gian thực hiện để đối chiếu với mục tiêu đã đặt.
+* **Ví dụ – Sự cố lúc 10:00** <br> Với RPO 15 phút, điểm khôi phục phải từ 09:45 trở đi. Với RTO 1 giờ, dịch vụ phải hoạt động trở lại chậm nhất lúc 11:00.

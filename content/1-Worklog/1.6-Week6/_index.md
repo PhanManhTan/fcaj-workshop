@@ -1,57 +1,31 @@
 ---
 title: "Week 6 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-02
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 6 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Serve S3 content through CloudFront and restrict access to the origin.
+* Decide when to invalidate cached content after a file update.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Prepare HTML, CSS and asset paths in S3. | 11/02/2026 | 11/02/2026 | <https://000057.awsfcaj.com/> |
+| 3 | - Create a CloudFront distribution. <br> - Set the S3 origin and default root object. | 11/03/2026 | 11/03/2026 | <https://000094.awsfcaj.com/><br>[AWS diagram](https://aws.amazon.com/blogs/networking-and-content-delivery/host-single-page-applications-spa-with-tiered-ttls-on-cloudfront-and-s3/) |
+| 4 | - Grant CloudFront access to S3 using Origin Access Control and a bucket policy. | 11/04/2026 | 11/04/2026 | <https://000094.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html> |
+| 5 | - Review ACLs and S3 Block Public Access settings. | 11/05/2026 | 11/05/2026 | <https://000069.awsfcaj.com/> |
+| 6 | - Compare S3 Versioning with CloudFront cache lifetime and invalidation. | 11/06/2026 | 11/06/2026 | <https://000094.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html> |
 
 ### Week 6 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* I learned to restrict S3 access to CloudFront and refresh individual files when their contents change.
+* **CloudFront cache** – CloudFront serves a fresh cached copy from an edge location. On a cache miss, CloudFront retrieves the content from the origin.
+* **Origin Access Control (OAC)** – CloudFront can sign requests to S3. A bucket policy grants the distribution read access to private objects. OAC works with an S3 bucket endpoint. Website endpoints do not support it.
+* **Versioning and invalidation** – S3 Versioning retains older object versions for recovery. A CloudFront invalidation removes cached copies of a path before they expire.
+* **Example – Updating a logo** <br> When a new logo replaces the old one at the same S3 key, invalidate just the logo’s path. CloudFront can then fetch the updated image on the next request.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+![The browser and CloudFront edge location cache files retrieved from an S3 bucket.](../../images/1-Worklog/cloudfront-s3.png)

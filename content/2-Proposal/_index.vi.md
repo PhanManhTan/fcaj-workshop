@@ -1,108 +1,160 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-12-31
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# Multi-Agent Generation of IaC for AWS (MAGI)
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+## Từ yêu cầu bằng lời đến Infrastructure as Code có thể kiểm tra
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+### 1. Tóm tắt điều hành
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+Nhóm em đề xuất MAGI để hỗ trợ người dùng mô tả hạ tầng AWS bằng tiếng Việt hoặc tiếng Anh. Các AI agent phối hợp để hỏi lại khi thiếu thông tin, tạo cả Terraform lẫn CloudFormation và kiểm tra từng yêu cầu trước khi người dùng quyết định triển khai.
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+Phiên bản đầu hỗ trợ một số cấu hình cho S3 bucket riêng tư, VPC có subnet IPv4 và EC2. Workshop tập trung vào Amazon S3 để người học có thể đối chiếu yêu cầu với mã và báo cáo ngay trên máy.
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+### 2. Tuyên bố vấn đề
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+*Vấn đề hiện tại*
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+> “Tạo một bucket S3 riêng tư để có thể lấy lại tệp bị ghi đè.”
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+Yêu cầu này nêu rõ nhu cầu lưu trữ nhưng còn thiếu Region. Người viết code cần hỏi thêm nơi lưu dữ liệu, bật tính năng lưu phiên bản và kiểm tra quyền truy cập công khai. Nếu bỏ sót một bước, cấu hình có thể hợp lệ về cú pháp nhưng vẫn chưa đáp ứng nhu cầu của người dùng.
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+*Giải pháp*
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+MAGI hỏi người dùng về Region, sau đó chuyển yêu cầu đã xác nhận thành các tiêu chí kiểm tra. Với lựa chọn Singapore, nhóm có thể đối chiếu trực tiếp ba tiêu chí sau với code sinh ra.
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+| Nhu cầu | Cấu hình cần thấy |
+| --- | --- |
+| Lưu dữ liệu tại Singapore | AWS provider dùng `ap-southeast-1`. |
+| Giới hạn truy cập công khai | Cả bốn tùy chọn S3 Block Public Access đều bật. |
+| Lấy lại tệp bị ghi đè | S3 Versioning có trạng thái `Enabled`. |
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+*Lợi ích và hoàn vốn đầu tư (ROI)*
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+Nhóm có thể dùng lại bộ tiêu chí mỗi khi thay đổi cấu hình. Để đánh giá hiệu quả, nhóm sẽ so sánh thời gian tạo và review cùng một cấu hình S3 theo cách thủ công và với MAGI. Hiện chưa có đủ dữ liệu để ước tính thời gian hoàn vốn.
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+### 3. Kiến trúc giải pháp
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+*Dịch vụ AWS sử dụng*
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+Application Load Balancer nhận truy cập web rồi chuyển đến 2 máy Amazon EC2 đặt ở 2 Availability Zone. Trên mỗi máy, Amazon ECS chạy đủ 4 container: frontend, backend, engine và Terraform MCP. Auto Scaling group thay máy bị hỏng và thêm máy khi đông người dùng. Engine còn tra tài liệu AWS qua AWS Knowledge MCP, một dịch vụ công khai của AWS. Amazon RDS for PostgreSQL lưu hội thoại và thông tin từng lần chạy trong private subnet, có bản standby ở Availability Zone thứ hai. Amazon S3 lưu code đã sinh ra. Amazon Cognito xử lý đăng nhập, Amazon ECR lưu container image, AWS Secrets Manager giữ mật khẩu database và Amazon CloudWatch thu thập log. LLM có pipeline riêng ở N. Virginia: Amazon SageMaker train model và chạy model cho app, file của model lưu trên Amazon S3.
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+![Kiến trúc hệ thống: web app ở Singapore và LLM pipeline ở N. Virginia](/fcaj-workshop/images/2-Proposal/system-architecture.png)
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+*Vì sao fine-tune LLM*
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+LLM chỉ làm một việc cụ thể: đọc yêu cầu viết bằng lời thường rồi chuyển thành bản thiết kế theo định dạng cố định. Model phổ thông biết nhiều chủ đề, còn việc này cần câu trả lời ổn định.
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+* **Hiểu yêu cầu đúng hơn.** Nhóm thử 40 yêu cầu ngắn khi chưa fine-tune: Qwen3 14B hiểu đúng 35, bản nhỏ hơn 4B hiểu đúng 30. Fine-tune bằng ví dụ của đúng việc này nhằm rút ngắn khoảng cách đó.
+* **Giảm chi phí vận hành.** Nếu model nhỏ làm tốt việc này, nhóm cần ít bộ nhớ GPU hơn và nhận câu trả lời nhanh hơn so với model lớn.
+* **Giữ định dạng ổn định.** Các ví dụ dạy model trả về đúng những trường engine cần và biết hỏi lại khi thiếu thông tin.
+* **Tự quản lý model.** Model chạy trong tài khoản AWS của nhóm, nên yêu cầu của người dùng không bị gửi sang dịch vụ LLM công cộng.
+
+Fine-tune không thay thế bước kiểm tra. Code vẫn được sinh từ template và được kiểm tra bằng luật. Nhóm chỉ dùng model đã fine-tune nếu nó làm tốt hơn model gốc trên những yêu cầu không có trong dữ liệu train.
+
+*Thiết kế thành phần*
+
+| Thành phần | Vai trò |
+| --- | --- |
+| [Ứng dụng web](https://github.com/magi-aws/app) | Giao diện React và TypeScript nhận yêu cầu. Backend FastAPI quản lý hội thoại và chuyển yêu cầu đến dịch vụ sinh mã. |
+| [Hệ thống đa tác tử](https://github.com/magi-aws/multi-agent-system) | Planner chốt thiết kế. Writer cung cấp tham số để sinh Terraform và CloudFormation. Reviewer kiểm tra mã và chuyển lỗi về bước cần sửa. Công cụ vẽ sơ đồ đọc cấu hình đã duyệt. |
+| [Hạ tầng vận hành](https://github.com/magi-aws/infra) | Các template CloudFormation mô tả Amazon Cognito cho đăng nhập, các container cho ứng dụng, Amazon RDS cho dữ liệu và SageMaker cho model. |
+
+Người dùng nhận cả Terraform và CloudFormation cho hạ tầng họ yêu cầu. Các template CloudFormation trong repo hạ tầng là phần riêng, dùng để chạy chính hệ thống này.
+
+### 4. Triển khai kỹ thuật
+
+*Các giai đoạn triển khai*
+
+1. **Planner** hỏi người dùng nếu thiếu Region và lưu yêu cầu đã xác nhận vào `requirements.json`.
+2. **Writer** chuyển thiết kế thành tham số để tạo các khối tài nguyên trong `main.tf`.
+3. **Reviewer** đối chiếu mã với yêu cầu và ghi kết quả vào `check-report.json`. Nếu phát hiện sai lệch, hệ thống có thể chuyển về Planner hoặc Writer để sửa tối đa hai lượt.
+4. **Draw** đọc cấu hình đã kiểm tra và tạo sơ đồ `architecture.drawio`.
+
+*Yêu cầu kỹ thuật*
+
+Hạ tầng viết bằng CloudFormation và triển khai qua GitHub Actions. Ứng dụng chạy trong các container Docker trên Amazon ECS.
+
+### 5. Lộ trình & Mốc triển khai
+
+* **[Tuần 13](../1-worklog/1.13-week13/) (21–25/12)** – Xây dựng luồng hỏi Region, tạo cấu hình S3 Versioning và kiểm tra trường hợp thiếu Versioning.
+* **[Tuần 14](../1-worklog/1.14-week14/) (28–31/12)** – Tích hợp đăng nhập bằng Cognito, thử đổi Region từ Singapore sang Tokyo và hoàn thành phần demo của Workshop.
+
+### 6. Ước tính ngân sách
+
+*Chi phí hạ tầng*
+
+Hai phần được dự toán riêng. Web app trả tiền hằng tháng, gồm cả LLM trả lời người dùng. LLM pipeline chỉ tốn tiền khi nhóm train model.
+
+**Web app, trả hằng tháng: Singapore (`ap-southeast-1`)**
+
+| Dịch vụ | Mức dùng mỗi tháng | USD/tháng |
+| --- | --- | ---: |
+| Amazon EC2 | 2 máy `t3.small`, mỗi máy có ổ đĩa 30 GB, 730 giờ | 44,30 |
+| SageMaker Inference | LLM chạy trên 1 máy `ml.g5.xlarge` ở N. Virginia, 10 giờ | 14,08 |
+| Amazon RDS for PostgreSQL | 1 máy `db.t4g.micro` kèm bản standby, 20 GB | 42,75 |
+| Application Load Balancer | 1 load balancer, ít truy cập | 18,46 |
+| Public IPv4 | 4 địa chỉ, 730 giờ | 14,60 |
+| AWS Secrets Manager | 1 secret | 0,40 |
+| Amazon ECR | 2 GB image | 0,20 |
+| Amazon S3 | 1 GB code đã sinh ra | 0,03 |
+| Amazon Cognito | 100 người dùng, miễn phí dưới 10.000 | 0,00 |
+| Amazon CloudWatch | Miễn phí dưới 5 GB log | 0,00 |
+| **Tổng Web app mỗi tháng** | | **134,82** |
+
+Dòng LLM giả định GPU chạy 10 giờ mỗi tháng và tự tắt khi không có người dùng. Nếu chạy cả tháng thì tốn khoảng 1.028 USD.
+
+[Dự toán Web app trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=39c2fbd576f6947699cbd16aab034a20558ff358)
+
+![Dự toán Web app trên AWS Pricing Calculator](/fcaj-workshop/images/2-Proposal/pricing-web-app.png)
+
+**LLM pipeline, chỉ trả khi dùng: N. Virginia (`us-east-1`)**
+
+| Dịch vụ | Mức dùng mỗi lần train | USD/lần |
+| --- | --- | ---: |
+| SageMaker Training | 1 máy `ml.g5.xlarge`, 4 giờ | 5,77 |
+| Amazon S3 | 10 GB file của model, lưu 1 tháng | 0,23 |
+| **Tổng LLM pipeline mỗi lần train** | | **6,00** |
+
+[Dự toán LLM pipeline trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=b66c64eefce7da4138fd2250677a45bea5c134ea)
+
+![Dự toán LLM pipeline trên AWS Pricing Calculator](/fcaj-workshop/images/2-Proposal/pricing-llm-pipeline.png)
+
+AWS Pricing Calculator luôn ghi tổng là theo tháng. Với LLM pipeline, con số đó là chi phí của một lần train.
+
+### 7. Đánh giá rủi ro
+
+*Ma trận rủi ro*
+
+| Rủi ro | Tác động | Biện pháp |
+| --- | --- | --- |
+| Yêu cầu thiếu Region | Tạo cấu hình sai nơi lưu dữ liệu | Dừng ở `WAITING_FOR_INPUT` và hỏi lại người dùng. |
+| Người dùng hiểu nhầm `SKIPPED` là `PASS` | Bỏ sót bước kiểm tra trước khi triển khai | Liệt kê các bước chưa chạy trong báo cáo và kiểm tra lại trước khi áp dụng. |
+| Endpoint GPU chạy ngoài giờ demo | Chi phí vượt dự toán | Giới hạn thời gian sử dụng và kiểm tra tài nguyên sau mỗi buổi. |
+
+*Chiến lược giảm thiểu*
+
+[Template CloudFormation cho SageMaker](https://github.com/magi-aws/infra/blob/f85037a41a3a4f1ca715bc8aa813975b23757fbe/aws/inference.yml) hiện luôn giữ tối thiểu một máy. Nhóm dự định cho endpoint [scale về 0](https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling-zero-instances.html) khi không có người dùng. Yêu cầu đầu tiên sau đó sẽ phải chờ GPU khởi động. Trong lúc chưa làm xong, nhóm xóa endpoint demo sau mỗi buổi.
+
+Nếu một máy hỏng, load balancer chuyển truy cập sang máy còn lại trong lúc Auto Scaling group tạo máy mới. Nếu database chính hỏng, Amazon RDS chuyển sang bản standby. RDS cũng tự động backup database. Chi phí sẽ tăng khi Auto Scaling group thêm máy lúc đông người dùng. Các số trên chưa gồm thuế và tài nguyên do người dùng tự triển khai.
+
+*Kế hoạch dự phòng*
+
+Nếu endpoint chưa sẵn sàng, nhóm có thể dùng `fixture` để demo quy trình tạo mã. Nếu kết quả chưa đạt yêu cầu, người vận hành giữ lại báo cáo để tìm lỗi. Tính năng triển khai mặc định tắt và cần có người duyệt kế hoạch thay đổi trước khi áp dụng.
+
+### 8. Kết quả kỳ vọng
+
+*Cải tiến kỹ thuật*
+
+Với yêu cầu S3 ban đầu, hệ thống phải hỏi Region. Khi người dùng chọn Singapore, kết quả phải có Terraform, CloudFormation, yêu cầu đã xác nhận, báo cáo kiểm tra và sơ đồ draw.io. Người đọc có thể đối chiếu cả ba tiêu chí trong bảng với mã sinh ra.
+
+*Giá trị dài hạn*
+
+Bộ yêu cầu và báo cáo mẫu giúp nhóm kiểm tra lại hành vi của hệ thống sau mỗi lần thay đổi agent, đồng thời cung cấp ví dụ để mở rộng sang VPC và EC2.
+
+[Thực hành sinh và kiểm tra code cho S3](../5-workshop/)

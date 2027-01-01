@@ -226,3 +226,24 @@ div.notices.info p {
   border-top: 30px solid #fd9827;
   background: #fff2db;
 }
+
+/* Code inside a sentence is only highlighted. Command blocks keep their box and copy button. */
+:not(pre) > code {
+    padding: 1px 5px;
+    border: 0;
+    border-radius: 3px;
+    background: #e6f0fa;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    vertical-align: baseline;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:not(pre) > .copy-to-clipboard {
+    display: none;
+}

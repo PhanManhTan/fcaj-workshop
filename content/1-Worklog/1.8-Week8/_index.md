@@ -1,57 +1,31 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-16
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 8 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Route events from one SNS topic to multiple SQS queues.
+* Identify when a message can be delivered again and how to handle retries.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Identify the publisher and consumers of an order event. | 11/16/2026 | 11/16/2026 | <https://000077.awsfcaj.com/> |
+| 3 | - Create an SNS topic and subscribe an email address. | 11/17/2026 | 11/17/2026 | <https://000077.awsfcaj.com/> |
+| 4 | - Filter messages by attribute using subscription filter policies. | 11/18/2026 | 11/18/2026 | <https://000077.awsfcaj.com/><br><https://aws.amazon.com/blogs/compute/simplify-pubsub-messaging-with-amazon-sns-message-filtering/> |
+| 5 | - Receive and delete SQS messages. <br> - Check the visibility timeout. | 11/19/2026 | 11/19/2026 | <https://000077.awsfcaj.com/><br><https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html> |
+| 6 | - Connect multiple SQS queues to one SNS topic to route orders. | 11/20/2026 | 11/20/2026 | <https://000077.awsfcaj.com/><br>[AWS diagram](https://docs.aws.amazon.com/sns/latest/dg/fifo-message-filtering.html) |
 
 ### Week 8 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* I can route an event to multiple queues and identify when a consumer might receive a message again.
+* **SNS fan-out** – A single publication to an SNS topic can deliver a copy to multiple SQS queues. Each consumer processes messages at its own pace.
+* **Subscription filter policy** – A filter policy belongs to a subscription. SNS delivers a message to that subscription only when it matches the filter.
+* **SQS visibility timeout** – SQS temporarily hides a message after delivery. If the consumer does not delete it before the timeout expires, the message can be delivered again.
+* **Example – Routing orders** <br> In the lab, the barista queue receives every order. For orders of five or more drinks, SNS also sends a copy to the priority queue. The order ID helps a consumer recognize duplicate deliveries.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+![An SNS FIFO topic filters price updates for two SQS FIFO queues and sends every update to an analytics queue.](../../images/1-Worklog/sns-filter-policies.png)

@@ -1,59 +1,31 @@
 ---
 title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 9:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Đóng gói ứng dụng bằng Docker và lưu image trên Amazon ECR.
+* So sánh cách chạy task ECS trên EC2 và Fargate.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Chọn image nền và viết Dockerfile để đóng gói ứng dụng. | 23/11/2026 | 23/11/2026 | <https://000015.awsfcaj.com/> |
+| 3 | - Chạy container từ Docker image và ánh xạ cổng ứng dụng. | 24/11/2026 | 24/11/2026 | <https://000015.awsfcaj.com/> |
+| 4 | - Tạo ECR repository. <br> - Gắn tag và đẩy image lên kho. | 25/11/2026 | 25/11/2026 | <https://000016.awsfcaj.com/> |
+| 5 | - Tìm hiểu cách ECS cluster, task definition, task và service phối hợp khi triển khai. | 26/11/2026 | 26/11/2026 | <https://000016.awsfcaj.com/><br><https://aws.amazon.com/blogs/containers/gradual-deployments-in-amazon-ecs-with-linear-and-canary-strategies/><br>[Sơ đồ AWS](https://aws.amazon.com/blogs/containers/a-deep-dive-into-resilience-and-availability-on-amazon-elastic-container-service/) |
+| 6 | - So sánh cách cấp phát tài nguyên và quản lý máy chủ trên EC2 và Fargate. | 27/11/2026 | 27/11/2026 | <https://000067.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 9:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Em nắm được quy trình từ lúc đóng gói ứng dụng đến khi ECS thay thế các task đang chạy.
+* **Amazon ECR** – ECR lưu container image trong repository. Mỗi bản phát hành có thể dùng một tag riêng để xác định image cần triển khai.
+* **ECS task và service** – Task definition mô tả image, tài nguyên và cổng cần dùng. Mỗi task là một lần chạy theo định nghĩa đó. ECS service duy trì số task mong muốn khi dùng chế độ Replica.
+* **EC2 và Fargate** – Với EC2, nhóm vận hành quản lý các máy chủ chạy container. Với Fargate, AWS quản lý máy chủ và nhóm cấu hình tài nguyên cho từng task.
+* **Ví dụ – Cập nhật ứng dụng** <br> Nhóm đẩy image mới lên ECR, tạo bản sửa đổi của task definition và cập nhật ECS service. Khi triển khai cuốn chiếu, ECS thay dần các task cũ bằng task mới.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+![Amazon ECS phân bổ ba task lên các máy EC2 ở ba Availability Zone, mỗi vùng chạy một task.](../../../images/1-Worklog/ecs-tasks.png)

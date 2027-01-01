@@ -1,57 +1,31 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-07
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Describe resources and their dependencies in a CloudFormation template.
+* Monitor stack updates and detect configuration changes made outside CloudFormation.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Explore how CloudFormation manages infrastructure with templates and stacks. | 12/07/2026 | 12/07/2026 | <https://000037.awsfcaj.com/><br><https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.html> |
+| 3 | - Review the Parameters, Resources and Outputs sections of a template. | 12/08/2026 | 12/08/2026 | <https://000037.awsfcaj.com/> |
+| 4 | - Trace resource creation order from template dependencies. | 12/09/2026 | 12/09/2026 | <https://000037.awsfcaj.com/><br>[AWS diagram](https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/aws-cloudformation.html) |
+| 5 | - Read stack events to find errors and follow a rollback. | 12/10/2026 | 12/10/2026 | <https://000037.awsfcaj.com/> |
+| 6 | - Use drift detection to compare deployed settings with the template. | 12/11/2026 | 12/11/2026 | <https://000037.awsfcaj.com/><br><https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html> |
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* I can use stack events to investigate failed updates and detect manual configuration changes.
+* **Templates and stacks** – A template declares the desired configuration. CloudFormation resolves resource dependencies and manages the resulting resources as a stack.
+* **Rollback** – If an update fails, CloudFormation can restore the previous stable state. Stack events help identify the failed resource.
+* **Drift detection** – CloudFormation compares actual configuration with supported properties explicitly set in the template. The results identify resources that have changed.
+* **Example – A change outside CloudFormation** <br> The template sets an SQS visibility timeout of 30 seconds. After a direct change to 50 seconds in SQS, drift detection reports the queue as MODIFIED and the stack as DRIFTED.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+![A CloudFormation template defines a stack that includes a load balancer, web and application servers, and databases.](../../images/1-Worklog/cloudformation.png)

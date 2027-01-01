@@ -1,59 +1,31 @@
 ---
 title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+date: 2026-11-09
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Chọn khóa chính cho bảng DynamoDB dựa trên cách ứng dụng truy vấn dữ liệu.
+* Kết nối API Gateway với Lambda để đọc và ghi dữ liệu trong DynamoDB.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Tìm hiểu mô hình dữ liệu NoSQL của DynamoDB gồm bảng, bản ghi và thuộc tính. | 09/11/2026 | 09/11/2026 | <https://000060.awsfcaj.com/> |
+| 3 | - Phân biệt partition key, sort key và khóa chính ghép. | 10/11/2026 | 10/11/2026 | <https://000060.awsfcaj.com/> |
+| 4 | - Đọc một bản ghi bằng GetItem. <br> - Truy vấn nhiều bản ghi bằng Query. | 11/11/2026 | 11/11/2026 | <https://000060.awsfcaj.com/><br><https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html> |
+| 5 | - Dùng Lambda để đọc, thêm và xóa bản ghi trong DynamoDB. | 12/11/2026 | 12/11/2026 | <https://000133.awsfcaj.com/> |
+| 6 | - Tạo REST API trên API Gateway và tích hợp các phương thức HTTP với Lambda. | 13/11/2026 | 13/11/2026 | <https://000135.awsfcaj.com/><br><https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html> |
 
 ### Kết quả đạt được tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Em biết cách chọn khóa để đọc một bản ghi hoặc truy vấn nhiều bản ghi liên quan qua API.
+* **Khóa chính** – Một bảng có thể dùng riêng partition key hoặc kết hợp partition key với sort key. Trong trường hợp thứ hai, mỗi cặp giá trị xác định duy nhất một bản ghi.
+* **Truy vấn dữ liệu** – GetItem đọc một bản ghi bằng đầy đủ khóa chính. Query yêu cầu một giá trị partition key và có thể thêm điều kiện cho sort key.
+* **API Gateway và Lambda** – API Gateway chuyển yêu cầu đến hàm Lambda theo tuyến API. Hàm xử lý dữ liệu và gọi DynamoDB với quyền của execution role.
+* **Ví dụ – Danh sách tài liệu** <br> Với tên thư mục làm partition key và tên tệp làm sort key, ứng dụng dùng Query để liệt kê tệp trong thư mục. Khi biết cả hai tên, ứng dụng dùng GetItem để lấy thông tin một tệp.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+![Ứng dụng gửi yêu cầu qua API Gateway đến Lambda. Lambda đọc hoặc ghi dữ liệu trong DynamoDB.](../../../images/1-Worklog/api-lambda-dynamodb.png)

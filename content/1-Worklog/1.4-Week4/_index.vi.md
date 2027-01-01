@@ -1,59 +1,33 @@
 ---
 title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
+date: 2026-10-19
+weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 4:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Dùng Lambda để bật và tắt máy EC2 theo tag.
+* Theo dõi tài nguyên, tìm lỗi và thiết lập cảnh báo với CloudWatch.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Lọc máy EC2 theo tag để bật và tắt bằng Lambda. | 19/10/2026 | 19/10/2026 | <https://000022.awsfcaj.com/> |
+| 3 | - Chọn runtime và execution role. <br> - Chạy thử hàm Lambda. | 20/10/2026 | 20/10/2026 | <https://000022.awsfcaj.com/> |
+| 4 | - So sánh mức sử dụng CPU của các máy EC2 trên CloudWatch. | 21/10/2026 | 21/10/2026 | <https://000008.awsfcaj.com/> |
+| 5 | - Xem log group và log stream. <br> - Tìm lỗi bằng CloudWatch Logs Insights. | 22/10/2026 | 22/10/2026 | <https://000008.awsfcaj.com/> |
+| 6 | - Đặt ngưỡng cảnh báo theo số lỗi và gửi thông báo qua SNS. | 23/10/2026 | 23/10/2026 | <https://000008.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html><br>[Sơ đồ AWS](https://aws.amazon.com/blogs/mt/detecting-remediating-process-issues-on-ec2-instances-using-amazon-cloudwatch-aws-systems-manager/) |
 
 ### Kết quả đạt được tuần 4:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Em biết cách theo dõi lỗi từ nhật ký ứng dụng đến khi CloudWatch gửi cảnh báo qua SNS.
+* **Lambda execution role** – Lambda đảm nhận IAM role khi chạy hàm. Với bài lab bật và tắt máy EC2, role cần quyền thực hiện các thao tác tương ứng trên những máy được quản lý.
+* **CloudWatch metric filter** – Bộ lọc chuyển các dòng nhật ký khớp mẫu thành dữ liệu đo lường, chẳng hạn số lỗi ứng dụng mỗi phút.
+* **CloudWatch alarm** – Cảnh báo dựa trên ngưỡng, độ dài mỗi chu kỳ và số điểm dữ liệu vi phạm trong khoảng đánh giá.
+* **Ví dụ – Cảnh báo lỗi ứng dụng** <br> Nếu ứng dụng ghi nhận hơn 3 lỗi mỗi phút trong 3 phút liên tiếp, cảnh báo chuyển sang trạng thái ALARM và CloudWatch gửi thông báo qua SNS.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+![CloudWatch gửi cảnh báo qua SNS đến Lambda. Hàm Lambda dùng Systems Manager để khởi động lại tiến trình trên EC2.](../../../images/1-Worklog/cloudwatch-alarm.png)
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+*Trong sơ đồ này, CloudWatch được cấu hình để coi việc thiếu dữ liệu giám sát tiến trình là vi phạm ngưỡng. Khi mất dữ liệu, SNS kích hoạt hàm Lambda để khởi động lại tiến trình qua Systems Manager.*

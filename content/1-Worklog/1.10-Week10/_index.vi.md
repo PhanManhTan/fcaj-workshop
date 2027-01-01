@@ -1,59 +1,31 @@
 ---
 title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Truy cập EC2 qua Session Manager và kết nối đến S3 từ subnet riêng tư.
+* Phân biệt lỗi kết nối mạng với lỗi phân quyền truy cập S3.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Kiểm tra SSM Agent và IAM role để kết nối EC2 qua Session Manager. | 30/11/2026 | 30/11/2026 | <https://000058.awsfcaj.com/> |
+| 3 | - Tìm hiểu cách EC2 dùng instance profile và IAM role để truy cập S3. | 01/12/2026 | 01/12/2026 | <https://000048.awsfcaj.com/> |
+| 4 | - Kiểm tra tuyến từ private subnet đến S3 qua gateway endpoint. | 02/12/2026 | 02/12/2026 | <https://000111.awsfcaj.com/> |
+| 5 | - So sánh gateway endpoint và interface endpoint. <br> - Kiểm tra endpoint policy. | 03/12/2026 | 03/12/2026 | <https://000111.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html> |
+| 6 | - Đọc VPC Flow Logs để xác định IP, cổng và trạng thái ACCEPT hoặc REJECT. | 04/12/2026 | 04/12/2026 | <https://000074.awsfcaj.com/> |
 
 ### Kết quả đạt được tuần 10:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Em biết cách phân biệt lỗi định tuyến với lỗi thiếu quyền khi EC2 truy cập S3.
+* **S3 gateway endpoint** – AWS thêm tuyến đến S3 vào các bảng định tuyến được chọn. Máy EC2 trong VPC có thể truy cập S3 cùng Region mà không cần NAT Gateway cho lưu lượng này.
+* **Interface endpoint** – Sử dụng giao diện mạng có địa chỉ IP riêng trong subnet. Với kết nối mạng và DNS phù hợp, máy tại doanh nghiệp cũng có thể truy cập S3 qua endpoint này.
+* **VPC Flow Logs** – ACCEPT và REJECT cho biết lưu lượng IP được phép đi qua hay bị chặn. Quyền đọc tệp trên S3 còn phụ thuộc vào các chính sách truy cập.
+* **Ví dụ – Kiểm tra kết nối S3** <br> Khi kết nối hết thời gian chờ, em kiểm tra DNS, bảng định tuyến và nhật ký mạng. Nếu S3 trả về AccessDenied, em kiểm tra quyền của role, bucket policy và endpoint policy.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+![Ứng dụng trong VPC đi qua gateway endpoint. Máy tại doanh nghiệp đi qua VPN hoặc Direct Connect đến interface endpoint.](../../../images/1-Worklog/s3-private-access.png)

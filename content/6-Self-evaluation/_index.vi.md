@@ -1,40 +1,38 @@
 ---
 title: "Tự đánh giá"
-date: 2024-01-01
+date: 2026-12-31
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+Từ **26/09/2026 đến 31/12/2026**, em thực tập tại **Công ty TNHH Amazon Web Services Viet Nam** trong chương trình First Cloud AI Journey (FCAJ). Qua 14 tuần, em đã vận dụng kiến thức về mạng máy tính vào các bài lab VPC, EC2 và S3.
 
-Trong suốt thời gian thực tập tại **[Tên công ty/tổ chức]** từ **[ngày bắt đầu]** đến **[ngày kết thúc]**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **[mô tả ngắn gọn dự án hoặc công việc chính]**, qua đó cải thiện kỹ năng **[liệt kê kỹ năng: lập trình, phân tích, viết báo cáo, giao tiếp…]**.  
+Trong [dự án MAGI](../2-proposal/), em cùng nhóm xây dựng luồng tạo Terraform và CloudFormation từ yêu cầu của người dùng. Em [kiểm tra S3 Versioning](../1-worklog/1.13-week13/) trên đúng bucket và dựng [hạ tầng trên AWS bằng pipeline](../5-workshop/5.2-pipeline/).
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
+Em duy trì nhật ký hằng tuần và ghi lại các bước đã kiểm thử. Khi làm việc nhóm, em vẫn cần trao đổi sớm hơn nếu chưa hiểu rõ yêu cầu. Em tự đánh giá quá trình thực tập theo 12 tiêu chí dưới đây.
 
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
+<div role="region" aria-label="Bảng tự đánh giá" tabindex="0" style="overflow-x: auto">
 
+| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| 1 | **Kiến thức và kỹ năng chuyên môn** | Cấu hình VPC, EC2 và phân quyền truy cập S3. | ✅ | ☐ | ☐ |
+| 2 | **Khả năng học hỏi** | Tự đọc tài liệu AWS và làm lab. | ✅ | ☐ | ☐ |
+| 3 | **Chủ động** | Dùng thử và viết [hướng dẫn AWS Emulator](../3-blogsposted/3.1-blog1/). | ✅ | ☐ | ☐ |
+| 4 | **Tinh thần trách nhiệm** | Kiểm tra lại kết quả trước khi viết hướng dẫn. | ✅ | ☐ | ☐ |
+| 5 | **Kỷ luật** | Ghi nhật ký thực tập hằng tuần. | ✅ | ☐ | ☐ |
+| 6 | **Tính cầu tiến** | Thử thêm các trường hợp dễ gây lỗi. | ✅ | ☐ | ☐ |
+| 7 | **Giao tiếp** | Đôi lúc giải thích vấn đề còn dài dòng. | ☐ | ✅ | ☐ |
+| 8 | **Hợp tác nhóm** | Cần chủ động trao đổi sớm hơn với nhóm. | ☐ | ✅ | ☐ |
+| 9 | **Ứng xử chuyên nghiệp** | Ghi rõ phần đã kiểm thử và phần chưa kiểm thử. | ✅ | ☐ | ☐ |
+| 10 | **Tư duy giải quyết vấn đề** | Dựa vào log để tìm nguyên nhân lỗi. | ✅ | ☐ | ☐ |
+| 11 | **Đóng góp vào dự án/tổ chức** | Góp phần xử lý yêu cầu thiếu Region và sinh cấu hình S3. | ✅ | ☐ | ☐ |
+| 12 | **Tổng thể** | Tự làm lab và áp dụng vào dự án. | ✅ | ☐ | ☐ |
 
-| STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi**                | Tiếp thu kiến thức mới, học hỏi nhanh                                                            | ☐   | ✅   | ☐          |
-| 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ☐   | ☐   | ✅          |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ☐   | ✅   | ☐          |
-| 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐   | ✅   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅   | ☐   | ☐          |
+</div>
 
 ### Cần cải thiện
 
-* Nâng cao tính kỹ luật, chấp hành nghiêm chỉnh nội quy của công ty hoặc bất kỳ trong một tổ chức nào
-* Cải thiện trong cách tư duy giải quyết vấn đề
-* Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, xử lý tình huống
+* **Giao tiếp** – Khi báo lỗi, em cần nêu ngắn gọn kết quả mong đợi, kết quả thực tế và những cách đã thử.
+* **Hợp tác nhóm** – Em cần thống nhất tiêu chí kiểm tra với nhóm trước khi bắt đầu viết code và báo sớm khi gặp vướng mắc.
+* **Kỹ năng chuyên môn** – Trong ba tháng tới, em dự định bổ sung test case cho S3 vào tháng 1, luyện đọc `terraform plan` và ước tính chi phí vào tháng 2, sau đó demo trong 5 phút để lấy góp ý vào tháng 3.

@@ -1,44 +1,85 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+date: 2026-12-05
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy it verbatim** for your report, including this warning.
-{{% /notice %}}
+During my FCAJ internship, I attended five events on AWS Cloud and AI. I tried building an AI agent, learned how companies run systems on AWS and met other students interested in cloud computing.
 
-> In this section, you should list and describe in detail the events you have participated in during your internship or work experience.  
-> 
-> Each event should be presented in the format Event 1, Event 2, Event 3…, along with the following details:
-> * Event name
-> * Date and time
-> * Location (if applicable)
-> * Your role in the event (attendee, event support, speaker, etc.)
-> * A brief description of the event’s content and main activities
-> * Outcomes or value gained (lessons learned, new skills, contribution to the team/project)
-> * This listing helps demonstrate your actual participation as well as the soft skills and experience you have gained from each event.
+### [Event 1](4.1-event1/)
 
-During my internship, I participated in two events. Each one was a memorable experience that provided new, interesting, and useful knowledge, along with gifts and wonderful moments.
+&emsp;**Event Name:** Buildrathon Kickoff: Code the Future with CMC Global
 
-### [Event 1](4.1-Event1/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+&emsp;**Date & Time:** 26 September 2026, 09:00–12:00
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+&emsp;**Location:** 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+&emsp;**Role:** Attendee
 
-&emsp;**Role:** Attendee  
+&emsp;**Activities:** I explored how businesses use generative AI on AWS and joined a hands-on challenge to build an AI agent with CMC Global.
+
+&emsp;**What I Learned:** I learned to break a request into smaller steps and identify when an agent needs to ask a follow-up question.
 
 ---
 
-### [Event 2](4.2-Event2/)  
-&emsp;**Event Name:** GenAI-powered App-DB Modernization workshop  
+### [Event 2](4.2-event2/)
 
-&emsp;**Date & Time:** 09:00, August 13, 2025  
+&emsp;**Event Name:** AWS First Cloud AI Journey Community Day 2026
 
-&emsp;**Location:** 26th Floor, Bitexco Tower, 02 Hai Trieu Street, Saigon Ward, Ho Chi Minh City  
+&emsp;**Date & Time:** 31 October 2026, 09:00–12:00
 
-&emsp;**Role:** Attendee  
+&emsp;**Location:** 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
+
+&emsp;**Role:** Attendee
+
+&emsp;**Activities:** I attended six sessions covering AWS learning paths, AI in software development, Lambda, SQS and the FCAJ internship.
+
+&emsp;**What I Learned:** I learned how a dead-letter queue helps with failed messages and how to keep pull requests small enough to review easily.
+
+---
+
+### [Event 3](4.1-event3/)
+
+&emsp;**Event Name:** Cloud Mastery × FCAJ – AI in Enterprise
+
+&emsp;**Date & Time:** 14 November 2026
+
+&emsp;**Role:** Attendee
+
+&emsp;**Activities:** I explored how companies run AI agents in production through examples from Cox Automotive and Mobileye and an Amazon Bedrock AgentCore demo.
+
+&emsp;**What I Learned:** I learned to read a trace to see whether an agent spent more time on model inference or waiting for an API.
+
+---
+
+### [Event 4](4.2-event4/)
+
+&emsp;**Event Name:** AWS Student Community Day Vietnam 2026
+
+&emsp;**Date & Time:** 21 November 2026, 09:00–11:30
+
+&emsp;**Location:** 26th floor, Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
+
+&emsp;**Role:** Attendee
+
+&emsp;**Activities:** I attended talks on cloud security, watched presentations by four AWS Student Builder Groups and took part in the quiz.
+
+&emsp;**What I Learned:** I learned to explain access permissions using the example of reading and deleting S3 objects. I also earned the AWS Student Community Day Participant badge.
+
+---
+
+### [Event 5](4.2-event5/)
+
+&emsp;**Event Name:** AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City
+
+&emsp;**Date & Time:** 5 December 2026
+
+&emsp;**Location:** The Hallmark Tower, Ho Chi Minh City
+
+&emsp;**Role:** Attendee
+
+&emsp;**Activities:** I joined the local AWS community to follow re:Invent 2026 and look back on five years of First Cloud Journey.
+
+&emsp;**What I Learned:** I decided to share troubleshooting notes with my team, including errors I encounter in labs, their causes and the fixes.

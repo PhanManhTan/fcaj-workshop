@@ -2,6 +2,13 @@
 
 {{ if eq .Kind "section" }}
 	{{ .Content }}
+	{{ if not .File }}
+	<ul>
+		{{ range .Pages.ByWeight }}
+		<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+		{{ end }}
+	</ul>
+	{{ end }}
 {{end}}
 
 {{ if or (eq .Kind "taxonomy") (eq .Kind "taxonomyTerm") }}

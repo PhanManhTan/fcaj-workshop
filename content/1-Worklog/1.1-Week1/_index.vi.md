@@ -1,59 +1,33 @@
 ---
 title: "Worklog Tuần 1"
-date: 2024-01-01
+date: 2026-09-26
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 1:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Làm quen với lộ trình FCAJ và các nhóm dịch vụ AWS.
+* Thiết lập tài khoản, theo dõi chi phí và phân quyền bằng IAM.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 7 | - Tham dự buổi khởi động FCAJ Buildrathon 2026 cùng CMC Global. | 26/09/2026 | 26/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 2 | - Tìm hiểu lộ trình học và yêu cầu của chương trình FCAJ. | 28/09/2026 | 28/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 3 | - Tìm hiểu các nhóm dịch vụ AWS <br> &emsp; + Điện toán và lưu trữ <br> &emsp; + Mạng và cơ sở dữ liệu | 29/09/2026 | 29/09/2026 | <https://cloudjourney.awsfcaj.com/> |
+| 4 | - Thiết lập tài khoản AWS. <br> - Làm quen với AWS Management Console và cách chọn Region. | 30/09/2026 | 30/09/2026 | <https://000001.awsfcaj.com/> |
+| 5 | - Tạo ngân sách tháng với AWS Budgets. <br> - Đặt ngưỡng cảnh báo qua email. | 01/10/2026 | 01/10/2026 | <https://000007.awsfcaj.com/> |
+| 6 | - Tìm hiểu AWS Identity and Access Management (IAM). <br> - Phân biệt user, group, role và policy. | 02/10/2026 | 02/10/2026 | <https://000002.awsfcaj.com/><br><https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
 
 ### Kết quả đạt được tuần 1:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* Em biết cách đặt cảnh báo chi phí và chọn giữa IAM group và IAM role khi cấp quyền.
+* **AWS Budgets** – Có thể đặt cảnh báo khi chi phí thực tế hoặc dự báo vượt ngưỡng. Riêng thông báo qua email không tự dừng tài nguyên.
+* **IAM user và user group** – Mỗi user đại diện cho một danh tính trong tài khoản AWS. Chính sách gắn với nhóm áp dụng cho mọi user trong nhóm.
+* **IAM role** – Role là một danh tính IAM có các quyền riêng. Khi đảm nhận role, người dùng hoặc dịch vụ nhận thông tin xác thực tạm thời cho phiên làm việc.
+* **IAM policy** – Chính sách chỉ rõ hành động, tài nguyên và điều kiện áp dụng. Với cùng một yêu cầu, quy tắc từ chối rõ ràng (Deny) được ưu tiên hơn quy tắc cho phép (Allow).
+* **Ví dụ – Phân quyền theo nhóm** <br> Nhóm kiểm thử cần xem danh sách máy EC2. Có thể cấp quyền liệt kê máy cho cả nhóm và giữ quyền dừng máy cho nhóm vận hành.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+![IAM user nhận quyền truy cập EC2 và S3 từ policy gắn với nhóm hoặc gắn trực tiếp.](../../../images/1-Worklog/iam-group-policy.png)

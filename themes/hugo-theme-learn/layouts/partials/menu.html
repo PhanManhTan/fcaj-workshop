@@ -104,8 +104,7 @@
 
 <!-- templates -->
 {{ define "section-tree-nav" }} {{ $showvisitedlinks := .showvisitedlinks }} {{
-$currentNode := .currentnode }} {{ $currentFileUniqueID := "" }} {{ with
-$currentNode.File }}{{ $currentFileUniqueID = .UniqueID }}{{ end }} {{with
+$currentNode := .currentnode }} {{with
 .sect}} {{if and .IsSection (or (not .Params.hidden) $.showhidden)}} {{safeHTML
 .Params.head}}
 <li
@@ -113,7 +112,7 @@ $currentNode.File }}{{ $currentFileUniqueID = .UniqueID }}{{ end }} {{with
   title="{{.Title}}"
   class="dd-item 
         {{if .IsAncestor $currentNode }}parent{{end}}
-        {{if eq .File.UniqueID $currentFileUniqueID}}active{{end}}
+        {{if eq .RelPermalink $currentNode.RelPermalink}}active{{end}}
         {{if .Params.alwaysopen}}parent{{end}}
         "
 >
@@ -143,7 +142,7 @@ $currentNode.File }}{{ $currentFileUniqueID = .UniqueID }}{{ end }} {{with
 <li
   data-nav-id="{{.RelPermalink}}"
   title="{{.Title}}"
-  class="dd-item {{if eq .File.UniqueID $currentFileUniqueID}}active{{end}}"
+  class="dd-item {{if eq .RelPermalink $currentNode.RelPermalink}}active{{end}}"
 >
   <a href="{{ .RelPermalink}}">
     {{safeHTML .Params.Pre}}{{or .Params.menuTitle .LinkTitle .Title}}{{safeHTML

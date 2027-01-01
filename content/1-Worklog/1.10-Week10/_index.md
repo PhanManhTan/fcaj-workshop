@@ -1,57 +1,31 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-11-30
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+* Use Session Manager to access EC2 and reach S3 from a private subnet.
+* Distinguish network connectivity issues from S3 authorization errors.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Check the SSM Agent and IAM role for an EC2 Session Manager connection. | 11/30/2026 | 11/30/2026 | <https://000058.awsfcaj.com/> |
+| 3 | - Review how EC2 uses an instance profile and IAM role to access S3. | 12/01/2026 | 12/01/2026 | <https://000048.awsfcaj.com/> |
+| 4 | - Trace the route from a private subnet to S3 through a gateway endpoint. | 12/02/2026 | 12/02/2026 | <https://000111.awsfcaj.com/> |
+| 5 | - Compare gateway and interface endpoints. <br> - Review the endpoint policy. | 12/03/2026 | 12/03/2026 | <https://000111.awsfcaj.com/><br><https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html> |
+| 6 | - Read VPC Flow Logs to identify IP addresses, ports and ACCEPT or REJECT decisions. | 12/04/2026 | 12/04/2026 | <https://000074.awsfcaj.com/> |
 
 ### Week 10 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+* I can distinguish a routing problem from a permissions issue when EC2 accesses S3.
+* **S3 gateway endpoint** – AWS adds an S3 route to the selected route tables. Instances in the VPC can reach S3 in the same Region without a NAT gateway for that traffic.
+* **Interface endpoint** – An interface endpoint uses private IP addresses in the selected subnets. With network connectivity and DNS configured, on-premises clients can also reach S3 through it.
+* **VPC Flow Logs** – ACCEPT and REJECT describe how IP traffic was handled. S3 separately evaluates whether the request is authorized.
+* **Example – Troubleshooting S3 access** <br> For a timeout, I check DNS, route tables and flow logs. For an S3 AccessDenied response, I check the role permissions, bucket policy and endpoint policy.
 
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+![Applications in the VPC use a gateway endpoint. On-premises clients reach an interface endpoint over VPN or Direct Connect.](../../images/1-Worklog/s3-private-access.png)
